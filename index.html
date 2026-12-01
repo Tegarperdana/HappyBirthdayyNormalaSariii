@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Desi Normala Sari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-silk: #fffafb;
+            --bg-blush: #fdf2f6;
+            --glass-white: rgba(255, 255, 255, 0.56);
+            --glass-strong: rgba(255, 255, 255, 0.72);
+            --border-pink: rgba(236, 72, 153, 0.22);
+            --border-soft: rgba(255, 255, 255, 0.85);
+            --accent-rose: #d95d80;
+            --accent-pink: #f48fb1;
+            --accent-soft: #fce7f3;
+            --text-dark: #381e2a;
+            --text-muted: #684c59;
+            --shadow-soft: 0 20px 50px rgba(219, 107, 138, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-silk);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ================= FULLSCREEN VIDEO BACKGROUND ================= */
+        .video-bg-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fff5f8 0%, #fce7f3 50%, #ffffff 100%);
+        }
+
+        #bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.78;
+            filter: saturate(1.02) brightness(1.02);
+        }
+
+        .video-veil {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.34), rgba(253, 242, 246, 0.42) 60%, rgba(255, 245, 248, 0.48) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
+        /* ================= 1. LOCKSCREEN STYLES (PIN 2004) ================= */
+        #lockscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.62), rgba(253, 232, 241, 0.56) 55%, rgba(252, 231, 243, 0.64) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 46px 20px 36px;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+
+        #lockscreen.unlocked {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .lock-header {
+            text-align: center;
+        }
+
+        .lock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--border-pink);
+            font-size: 0.75rem;
+            color: var(--accent-rose);
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 20px rgba(219, 107, 138, 0.1);
+        }
+
+        .clock-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+            line-height: 1;
+            color: var(--text-dark);
+            text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+        }
+
+        .clock-date {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-top: 6px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .lock-notif {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-pink);
+            padding: 14px 18px;
+            border-radius: 20px;
+            max-width: 340px;
+            text-align: left;
+            box-shadow: 0 12px 32px rgba(219, 107, 138, 0.12);
+        }
+
+        .lock-notif-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--accent-rose);
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .lock-notif p {
+            font-size: 0.84rem;
+            line-height: 1.45;
+            color: var(--text-dark);
+        }
+
+        .pin-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .pin-label {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+        }
+
+        .pin-dots {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 1.5px solid var(--accent-rose);
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.22s ease;
+        }
+
+        .dot.filled {
+            background: var(--accent-rose);
+            border-color: var(--accent-rose);
+            box-shadow: 0 0 12px rgba(219, 107, 138, 0.45);
+            transform: scale(1.12);
+        }
+
+        .shake {
+            animation: shakeAnim 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shakeAnim {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px 20px;
+        }
+
+        .key {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(219, 107, 138, 0.22);
+            box-shadow: 0 8px 20px rgba(219, 107, 138, 0.1);
+            color: var(--text-dark);
+            font-size: 1.55rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+
+        .key span {
+            font-size: 0.52rem;
+            letter-spacing: 1.4px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .key:hover {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: var(--accent-rose);
+        }
+
+        .key:active {
+            background: var(--accent-soft);
+            transform: scale(0.93);
+        }
+
+        .key.empty {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .key.delete-btn {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent-rose);
+        }
+
+        .pin-hint {
+            font-size: 0.78rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            margin-top: 12px;
+            text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+        }
+
+        /* ================= 2. MAIN PAGE STYLES ================= */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+            position: relative;
+            padding-bottom: 100px;
+        }
+
+        #main-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 84px 0 48px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 18px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-pink);
+            color: var(--accent-rose);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(219, 107, 138, 0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.6rem, 6vw, 4.1rem);
+            line-height: 1.12;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            text-shadow: 0 2px 18px rgba(255, 255, 255, 0.85);
+        }
+
+        .hero h1 span {
+            color: var(--accent-rose);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--text-dark);
+            font-size: 1.02rem;
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.75;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+        }
+
+        /* Floating Music Player Bar */
+        .music-bar {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 900;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-pink);
+            border-radius: 99px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 14px 35px rgba(219, 107, 138, 0.16);
+        }
+
+        .disc {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f9a8d4, #db6b8a);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            animation: spin 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .disc.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .song-info {
+            font-size: 0.8rem;
+            line-height: 1.25;
+        }
+
+        .song-info strong {
+            display: block;
+            color: var(--text-dark);
+        }
+
+        .song-info span {
+            color: var(--accent-rose);
+            font-size: 0.72rem;
+        }
+
+        .music-btn {
+            background: var(--accent-rose);
+            border: none;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.08);
+            background: #c85575;
+        }
+
+        /* Section Titles */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 32px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+        }
+
+        .section-header p {
+            color: var(--text-dark);
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+        }
+
+        /* Sweet Memories Polaroid Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 26px;
+            margin-top: 20px;
+        }
+
+        .polaroid {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 14px 14px 22px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 40px rgba(219, 107, 138, 0.12);
+            transform: rotate(var(--rot, -1deg));
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow: 0 24px 50px rgba(219, 107, 138, 0.2);
+            z-index: 5;
+        }
+
+        .polaroid-img-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 4.5;
+            background: var(--bg-blush);
+            overflow: hidden;
+            border-radius: 9px;
+            position: relative;
+        }
+
+        .polaroid-img-wrap img,
+        .polaroid-img-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--accent-rose);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 99px;
+            backdrop-filter: blur(6px);
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.2;
+        }
+
+        .polaroid-date {
+            font-size: 0.72rem;
+            color: var(--accent-rose);
+            font-weight: 600;
+            text-align: center;
+            margin-top: 4px;
+            letter-spacing: 0.6px;
+        }
+
+        /* Long Letter Card */
+        .letter-card {
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            border-radius: 30px;
+            padding: clamp(28px, 5vw, 56px);
+            box-shadow: var(--shadow-soft);
+            line-height: 1.95;
+            font-size: 1.02rem;
+            color: var(--text-dark);
+        }
+
+        .letter-salutation {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--accent-rose);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .letter-card p {
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .letter-highlight {
+            border-left: 3px solid var(--accent-rose);
+            background: rgba(252, 231, 243, 0.55);
+            padding: 16px 20px;
+            border-radius: 0 14px 14px 0;
+            margin: 28px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .letter-sign {
+            margin-top: 36px;
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .letter-sign span {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin-bottom: 4px;
+        }
+
+        .letter-sign strong {
+            font-size: 1.45rem;
+            color: var(--accent-rose);
+        }
+
+        /* Wish & Special Gift CTA Box */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-top: 48px;
+        }
+
+        .glass-box {
+            text-align: center;
+            padding: 34px 24px;
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            border-radius: 26px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .glass-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .glass-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border-radius: 99px;
+            border: none;
+            background: linear-gradient(135deg, #f48fb1, #db6b8a);
+            color: #ffffff;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(219, 107, 138, 0.28);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(219, 107, 138, 0.38);
+        }
+
+        .btn-outline {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border-radius: 99px;
+            border: 1.5px solid var(--accent-rose);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--accent-rose);
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-soft);
+            transform: translateY(-2px);
+        }
+
+        #wish-response {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-rose);
+            display: none;
+        }
+
+        /* Creator Profile Card (Tegar Perdana) */
+        .creator-card {
+            margin-top: 52px;
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            border-radius: 26px;
+            padding: 28px 30px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .creator-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .creator-avatar-wrap {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #f9a8d4, #db6b8a);
+            flex-shrink: 0;
+        }
+
+        .creator-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+            display: block;
+        }
+
+        .creator-text span {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-rose);
+            font-weight: 600;
+        }
+
+        .creator-text h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            color: var(--text-dark);
+            margin: 2px 0;
+        }
+
+        .creator-text p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .creator-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mini-tool-btn {
+            padding: 8px 14px;
+            border-radius: 99px;
+            border: 1px solid var(--border-pink);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-dark);
+            font-size: 0.76rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mini-tool-btn:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+
+        /* ================= 3. SPECIAL GIFT PAGE (STAY TUNE) ================= */
+        #gift-page {
+            display: none;
+            opacity: 0;
+            min-height: 100vh;
+            padding: 40px 22px 90px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.65s ease;
+        }
+
+        #gift-page.visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .gift-container {
+            max-width: 540px;
+            width: 100%;
+            background: var(--glass-strong);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-soft);
+            border-radius: 34px;
+            padding: 52px 32px;
+            box-shadow: 0 25px 65px rgba(219, 107, 138, 0.16);
+        }
+
+        .gift-icon-float {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 24px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.9), rgba(252, 231, 243, 0.9));
+            border: 1px solid var(--border-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            box-shadow: 0 14px 30px rgba(219, 107, 138, 0.15);
+            animation: floatGift 3.4s ease-in-out infinite;
+        }
+
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gift-container h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.3rem, 5vw, 3.2rem);
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .gift-container h1 span {
+            color: var(--accent-rose);
+            font-style: italic;
+        }
+
+        .gift-container p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .gift-status-pill {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 99px;
+            background: var(--accent-soft);
+            color: var(--accent-rose);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 26px;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 950;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND VIDEO: Simpan video latar kamu sebagai bg-video.mp4 di folder yang sama -->
+    <div class="video-bg-wrapper">
+        <video id="bg-video" autoplay loop muted playsinline>
+            <source src="bg-video.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-veil"></div>
+
+    <!-- AUDIO ELEMENT: Simpan lagu Shape of My Heart sebagai shape-of-my-heart.mp3 -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="shape-of-my-heart.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Hidden File Inputs untuk uji coba langsung di browser/Preview -->
+    <input type="file" id="input-profile" accept="image/*" style="display:none" onchange="previewMedia(this, 'creator-img')">
+    <input type="file" id="input-video-mem" accept="video/*" style="display:none" onchange="previewVideo(this, 'mem-video')">
+    <input type="file" id="input-video-bg" accept="video/*" style="display:none" onchange="previewVideo(this, 'bg-video')">
+    <input type="file" id="input-music" accept="audio/*" style="display:none" onchange="previewAudio(this)">
+
+    <!-- ================= 1. LOCKSCREEN PIN 2004 ================= -->
+    <section id="lockscreen">
+        <div class="lock-header">
+            <div class="lock-pill">🤍 Private Birthday Edition</div>
+            <div class="clock-time" id="clock-time">00:00</div>
+            <div class="clock-date" id="clock-date">Hari Istimewa</div>
+
+            <div class="lock-notif">
+                <div class="lock-notif-top">
+                    <span>💌 For Desi Normala Sari</span>
+                    <span>Baru saja</span>
+                </div>
+                <p>Special gift for u.</p>
+            </div>
+        </div>
+
+        <div class="pin-section">
+            <div class="pin-label" id="pin-status">Masukkan Kode Akses</div>
+            <div class="pin-dots" id="pin-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1<span>&nbsp;</span></button>
+                <button class="key" onclick="pressKey('2')">2<span>ABC</span></button>
+                <button class="key" onclick="pressKey('3')">3<span>DEF</span></button>
+                <button class="key" onclick="pressKey('4')">4<span>GHI</span></button>
+                <button class="key" onclick="pressKey('5')">5<span>JKL</span></button>
+                <button class="key" onclick="pressKey('6')">6<span>MNO</span></button>
+                <button class="key" onclick="pressKey('7')">7<span>PQRS</span></button>
+                <button class="key" onclick="pressKey('8')">8<span>TUV</span></button>
+                <button class="key" onclick="pressKey('9')">9<span>WXYZ</span></button>
+                <div class="key empty"></div>
+                <button class="key" onclick="pressKey('0')">0<span>&nbsp;</span></button>
+                <button class="key delete-btn" onclick="deleteKey()">Hapus</button>
+            </div>
+            <div class="pin-hint">Clue: Tahun spesialmu ✨</div>
+        </div>
+    </section>
+
+    <!-- ================= 2. HALAMAN UTAMA UCAPAN ================= -->
+    <main id="main-content">
+        <!-- Floating Music Controller -->
+        <div class="music-bar">
+            <div class="disc" id="music-disc">♪</div>
+            <div class="song-info">
+                <strong>Shape of My Heart</strong>
+                <span id="music-status-text">Sedang diputar...</span>
+            </div>
+            <button class="music-btn" id="music-toggle" onclick="toggleMusic()" title="Play / Pause">❚❚</button>
+        </div>
+
+        <div class="container">
+            <!-- Hero -->
+            <header class="hero">
+                <div class="badge">✨ Happy Birthday ✨</div>
+                <h1>Selamat Ulang Tahun,<br><span>Desi Normala Sari</span></h1>
+                <p>Di hari bertambahnya usiamu ini, aku merangkum potongan kenangan manis dan doa-doa terbaik yang selalu kusimpan untukmu.</p>
+            </header>
+
+            <!-- Sweet Memories Gallery (3 Foto + 1 Video) -->
+            <section>
+                <div class="section-header">
+                    <h2>Sweet Memories</h2>
+                    <p>Setiap bagian menyimpan cerita yang ga akan pernah mamas lupain</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- FOTO 1 -->
+                    <div class="polaroid" style="--rot: -1.5deg;">
+                        <div class="polaroid-img-wrap">
+                            <img src="foto1.jpg" alt="Kenangan 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="polaroid-caption">Sampai kapanpun, senyum mu ini bakal jadi favorit mamasss</div>
+                        <div class="polaroid-date">CHAPTER 01</div>
+                    </div>
+
+                    <!-- FOTO 2 -->
+                    <div class="polaroid" style="--rot: 1.4deg;">
+                        <div class="polaroid-img-wrap">
+                            <img src="foto2.jpg" alt="Kenangan 2" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="polaroid-caption">Inget foto pertama kita dimalam itu?</div>
+                        <div class="polaroid-date">CHAPTER 02</div>
+                    </div>
+
+                    <!-- VIDEO KENANGAN (CHAPTER 03) -->
+                    <div class="polaroid" style="--rot: -1.1deg;">
+                        <div class="polaroid-img-wrap">
+                            <span class="video-badge">▶ Video</span>
+                            <video id="mem-video" autoplay loop muted playsinline poster="foto3.jpg">
+                                <source src="video1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="polaroid-caption">Dan entah kenapa mamas seneeng bangeet liat senyum kamu di vidio ini^^</div>
+                        <div class="polaroid-date">CHAPTER 03</div>
+                    </div>
+
+                    <!-- FOTO 4 -->
+                    <div class="polaroid" style="--rot: 1.6deg;">
+                        <div class="polaroid-img-wrap">
+                            <img src="foto4.jpg" alt="Kenangan 4" onerror="this.src='https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                        <div class="polaroid-caption">Photobooth terbaik kitaaa yaa bee^^</div>
+                        <div class="polaroid-date">CHAPTER 04</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Long Meaningful Birthday Letter -->
+            <section>
+                <div class="section-header">
+                    <h2>Sebuah Surat Untukmu</h2>
+                    <p>Dibaca pelan-pelan ya, sambil dengerin lagunya</p>
+                </div>
+
+                <article class="letter-card">
+                    <div class="letter-salutation">Untuk Desi Normala Sari,</div>
+
+                    <p>
+                        Selamat ulang tahun, sayang. Hari ini bukan cuma sekedar pergantian angka di kalender atau bertambahnya satu tahun dalam perjalanan hidupmu. Buat mamas, hari ini adalah perayaan atas hadirnya seseorang yang sangat berarti buat mamas, seseorang yang kehadirannya pelan-pelan mengubah cara mamas melihat dunia, lebih mengenal kesabaran, dan mulai paham arti pulang yang sesungguhnya.
+                    </p>
+
+                    <p>
+                        Kalau mamas noleh ke belakang dan ingat semua hal yang sudah kita lewati bersama, rasanya selalu ada kehangatan yang sulit dijelaskan dengan kata-kata singkat. Dari obrolan-obrolan kecil yang tidak penting sampai diskusi panjang tentang masa depan, dari tawa lepas di hari-hari yang cerah sampai diam yang saling menguatkan ketika keadaan terasa berat—semuanya menjadi bagian paling berharga di hidup mamas.
+                    </p>
+
+                    <div class="letter-highlight">
+                        "Terima kasih sudah menjadi rumah yang paling tenang di tengah riuhnya dunia, dan terima kasih sudah tetap memilih ada di samping mamasss^^"
+                    </div>
+
+                    <p>
+                        Aku tahu perjalananmu sampai di titik ini tidak selalu mudah. Ada banyak lelah yang sering kamu simpan sendiri, ada banyak harapan yang diam-diam kamu perjuangkan, dan ada banyak hal yang kamu relakan demi kebahagiaan orang-orang di sekitarmu. Di usiamu yang baru ini, aku ingin kamu tahu bahwa kamu tidak pernah sendirian memikul semuanya. Aku akan selalu ada di sini—bukan hanya saat kamu tertawa dan merayakan kemenangan, tapi juga saat kamu butuh tempat bersandar ketika hari terasa melelahkan.
+                    </p>
+
+                    <p>
+                        Doaku untukmu di hari ulang tahun ini sederhana namun tulus dari hati yang paling dalam: semoga Tuhan selalu menjaga kesehatanmu, melapangkan hatimu dalam setiap keadaan, memudahkan setiap langkah dan cita-citamu, serta menjauhkanmu dari segala hal yang bisa melukai senyummu. Semoga segala kebaikan yang selama ini kamu tabur kepada orang lain kembali kepadamu dalam bentuk kebahagiaan yang berlipat ganda.
+                    </p>
+
+                    <p>
+                        Tetaplah menjadi Desi yang hangat, tulus, kuat, dan apa adanya. Jangan pernah ragu pada dirimu sendiri, karena di mataku, kamu adalah salah satu hal terbaik yang pernah semesta titipkan dalam hidupku. Mari kita buat lebih banyak kenangan indah lagi ke depannya, merayakan lebih banyak ulang tahun bersama, dan mewujudkan satu per satu mimpi yang pernah kita ceritakan.
+                    </p>
+
+                    <div class="letter-sign">
+                        <span>Dengan seluruh cinta dan doa terbaik,</span>
+                        <strong>Dari seseorang yang selalu menyayangimu 🤍</strong>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Action Boxes: Make a Wish & Special Gift Page -->
+            <section class="action-grid">
+                <div class="glass-box">
+                    <div>
+                        <h3>Make a Birthday Wish 🎂</h3>
+                        <p>Pejamkan mata sejenak, panjatkan harapan terbaikmu tahun ini, lalu tiup lilin virtualmu.</p>
+                    </div>
+                    <div>
+                        <button class="btn-primary" onclick="celebrateWish()">✨ Tiup Lilin & Aminkan Doa</button>
+                        <div id="wish-response">Aamiin! Semoga seluruh doa baik Desi Normala Sari terwujud tahun ini! 🌸</div>
+                    </div>
+                </div>
+
+                <div class="glass-box">
+                    <div>
+                        <h3>Ada Kejutan Lainnya 🎁</h3>
+                        <p>Masih ada satu halaman rahasia yang kusiapkan khusus untuk melengkapi hari spesialmu.</p>
+                    </div>
+                    <button class="btn-outline" onclick="openGiftPage()">Buka Halaman Spesial →</button>
+                </div>
+            </section>
+
+            <!-- Creator Profile Card (Tegar Perdana) -->
+            <footer class="creator-card">
+                <div class="creator-info">
+                    <div class="creator-avatar-wrap">
+                        <img id="creator-img" src="profil-tegar.jpg" alt="Tegar Perdana" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80'">
+                    </div>
+                    <div class="creator-text">
+                        <span>Crafted with Love by</span>
+                        <h4>Tegar Perdana</h4>
+                        <p>Dibuat khusus untuk merayakan hari istimewa Desi Normala Sari</p>
+                    </div>
+                </div>
+
+                <div class="creator-tools">
+                    <button class="mini-tool-btn" onclick="document.getElementById('input-profile').click()">📷 Foto Profil</button>
+                    <button class="mini-tool-btn" onclick="document.getElementById('input-video-mem').click()">🎬 Video Kenangan</button>
+                    <button class="mini-tool-btn" onclick="document.getElementById('input-video-bg').click()">🌸 Video Latar</button>
+                    <button class="mini-tool-btn" onclick="document.getElementById('input-music').click()">🎵 Musik MP3</button>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- ================= 3. HALAMAN BARU: SPESIAL GIFT? STAY TUNE^^ ================= -->
+    <section id="gift-page">
+        <div class="gift-container">
+            <div class="gift-icon-float">🎁</div>
+            <div class="gift-status-pill">✨ Secret Chapter ✨</div>
+            <h1>Spesial Gift?<br><span>Stay tune^^</span></h1>
+            <p>
+                Beberapa kejutan terbaik memang butuh waktu untuk sampai ke tanganmu. Simpan senyummu hari ini, karena hadiah spesial untukmu sedang dalam perjalanan.
+            </p>
+            <button class="btn-primary" onclick="closeGiftPage()">← Kembali ke Halaman Ucapan</button>
+        </div>
+    </section>
+
+    <script>
+        /* ================= REALTIME CLOCK ================= */
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock-time').textContent = `${hours}:${minutes}`;
+
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('clock-date').textContent = now.toLocaleDateString('id-ID', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* ================= PIN LOGIC (CODE: 2004) ================= */
+        const CORRECT_PIN = "2004";
+        let currentPin = "";
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('filled', idx < currentPin.length);
+            });
+        }
+
+        function pressKey(num) {
+            if (currentPin.length < 4) {
+                currentPin += num;
+                updateDots();
+                if (currentPin.length === 4) {
+                    setTimeout(checkPin, 180);
+                }
+            }
+        }
+
+        function deleteKey() {
+            currentPin = currentPin.slice(0, -1);
+            updateDots();
+        }
+
+        function checkPin() {
+            const statusEl = document.getElementById('pin-status');
+            const dotsEl = document.getElementById('pin-dots');
+
+            if (currentPin === CORRECT_PIN) {
+                statusEl.textContent = "Akses Diterima 🤍";
+                statusEl.style.color = "#d95d80";
+                unlockPage();
+            } else {
+                statusEl.textContent = "Kode Salah, Coba Lagi";
+                statusEl.style.color = "#e11d48";
+                dotsEl.classList.add('shake');
+                setTimeout(() => {
+                    dotsEl.classList.remove('shake');
+                    currentPin = "";
+                    updateDots();
+                    statusEl.textContent = "Masukkan Kode Akses";
+                    statusEl.style.color = "#381e2a";
+                }, 600);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lockscreen').classList.contains('unlocked')) {
+                if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+                if (e.key === 'Backspace') deleteKey();
+            }
+        });
+
+        /* ================= UNLOCK & PLAY MUSIC ================= */
+        const audio = document.getElementById('bg-music');
+        const disc = document.getElementById('music-disc');
+        const toggleBtn = document.getElementById('music-toggle');
+        const statusText = document.getElementById('music-status-text');
+
+        function unlockPage() {
+            const lockscreen = document.getElementById('lockscreen');
+            const mainContent = document.getElementById('main-content');
+
+            lockscreen.classList.add('unlocked');
+            mainContent.style.display = 'block';
+            setTimeout(() => {
+                mainContent.classList.add('visible');
+                launchConfetti();
+            }, 100);
+
+            audio.play().then(() => {
+                disc.classList.add('playing');
+                toggleBtn.textContent = '❚❚';
+                statusText.textContent = 'Sedang diputar...';
+            }).catch(() => {
+                disc.classList.remove('playing');
+                toggleBtn.textContent = '▶';
+                statusText.textContent = 'Klik play untuk musik';
+            });
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                disc.classList.add('playing');
+                toggleBtn.textContent = '❚❚';
+                statusText.textContent = 'Sedang diputar...';
+            } else {
+                audio.pause();
+                disc.classList.remove('playing');
+                toggleBtn.textContent = '▶';
+                statusText.textContent = 'Dijeda';
+            }
+        }
+
+        /* ================= PAGE NAVIGATION (HALAMAN 2 <-> HALAMAN 3) ================= */
+        function openGiftPage() {
+            const main = document.getElementById('main-content');
+            const gift = document.getElementById('gift-page');
+            main.classList.remove('visible');
+            setTimeout(() => {
+                main.style.display = 'none';
+                gift.style.display = 'flex';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    gift.classList.add('visible');
+                    launchConfetti();
+                }, 40);
+            }, 350);
+        }
+
+        function closeGiftPage() {
+            const main = document.getElementById('main-content');
+            const gift = document.getElementById('gift-page');
+            gift.classList.remove('visible');
+            setTimeout(() => {
+                gift.style.display = 'none';
+                main.style.display = 'block';
+                setTimeout(() => main.classList.add('visible'), 40);
+            }, 350);
+        }
+
+        /* ================= LIVE MEDIA PREVIEW HELPERS ================= */
+        function previewMedia(input, targetId) {
+            if (input.files && input.files[0]) {
+                document.getElementById(targetId).src = URL.createObjectURL(input.files[0]);
+            }
+        }
+
+        function previewVideo(input, targetId) {
+            if (input.files && input.files[0]) {
+                const videoEl = document.getElementById(targetId);
+                videoEl.src = URL.createObjectURL(input.files[0]);
+                videoEl.play();
+            }
+        }
+
+        function previewAudio(input) {
+            if (input.files && input.files[0]) {
+                audio.src = URL.createObjectURL(input.files[0]);
+                audio.play();
+                disc.classList.add('playing');
+                toggleBtn.textContent = '❚❚';
+                statusText.textContent = 'Sedang diputar...';
+            }
+        }
+
+        /* ================= CONFETTI PETALS EFFECT ================= */
+        function celebrateWish() {
+            document.getElementById('wish-response').style.display = 'block';
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#f9a8d4', '#db6b8a', '#fbcfe8', '#ffffff', '#f472b6'];
+
+            for (let i = 0; i < 85; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 2.6 + 1.6,
+                    speedX: Math.random() * 1.8 - 0.9,
+                    angle: Math.random() * 360
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.angle += 2;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size / 1.8, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 240) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
