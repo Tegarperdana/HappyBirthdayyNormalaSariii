@@ -10,7 +10,7 @@
             --bg-silk: #fffafb;
             --bg-blush: #fdf2f6;
             --glass-white: rgba(255, 255, 255, 0.56);
-            --glass-strong: rgba(255, 255, 255, 0.76);
+            --glass-strong: rgba(255, 255, 255, 0.78);
             --border-pink: rgba(236, 72, 153, 0.22);
             --border-soft: rgba(255, 255, 255, 0.88);
             --accent-rose: #d95d80;
@@ -158,9 +158,7 @@
             transition: transform 0.2s, background 0.3s;
         }
 
-        .theme-toggle-btn:hover {
-            transform: scale(1.04);
-        }
+        .theme-toggle-btn:hover { transform: scale(1.04); }
 
         /* ================= 1. LOCKSCREEN STYLES (PIN 2004) ================= */
         #lockscreen {
@@ -244,11 +242,7 @@
             letter-spacing: 0.8px;
         }
 
-        .lock-notif p {
-            font-size: 0.84rem;
-            line-height: 1.45;
-            color: #381e2a;
-        }
+        .lock-notif p { font-size: 0.84rem; line-height: 1.45; color: #381e2a; }
 
         .pin-section {
             display: flex;
@@ -266,11 +260,7 @@
             text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
         }
 
-        .pin-dots {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 26px;
-        }
+        .pin-dots { display: flex; gap: 16px; margin-bottom: 26px; }
 
         .dot {
             width: 13px;
@@ -297,11 +287,7 @@
             40%, 60% { transform: translate3d(6px, 0, 0); }
         }
 
-        .keypad {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px 20px;
-        }
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; }
 
         .key {
             width: 70px;
@@ -323,13 +309,7 @@
             user-select: none;
         }
 
-        .key span {
-            font-size: 0.52rem;
-            letter-spacing: 1.4px;
-            color: #684c59;
-            margin-top: 1px;
-        }
-
+        .key span { font-size: 0.52rem; letter-spacing: 1.4px; color: #684c59; margin-top: 1px; }
         .key:hover { background: rgba(255, 255, 255, 0.92); border-color: #d95d80; }
         .key:active { background: #fce7f3; transform: scale(0.93); }
         .key.empty { background: transparent; border: none; box-shadow: none; pointer-events: none; }
@@ -350,16 +330,12 @@
             transition: opacity 0.9s ease;
             position: relative;
             z-index: 2;
-            padding-bottom: 110px;
+            padding-bottom: 120px;
         }
 
         #main-content.visible { display: block; opacity: 1; }
 
-        .container {
-            max-width: 840px;
-            margin: 0 auto;
-            padding: 0 22px;
-        }
+        .container { max-width: 840px; margin: 0 auto; padding: 0 22px; }
 
         .reveal {
             opacity: 0;
@@ -370,10 +346,7 @@
         .reveal.active { opacity: 1; transform: translateY(0); }
 
         /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 84px 0 36px;
-        }
+        .hero { text-align: center; padding: 84px 0 36px; }
 
         .badge {
             display: inline-block;
@@ -400,10 +373,7 @@
             color: var(--text-dark);
         }
 
-        .hero h1 span {
-            color: var(--accent-rose);
-            font-style: italic;
-        }
+        .hero h1 span { color: var(--accent-rose); font-style: italic; }
 
         .hero p {
             color: var(--text-dark);
@@ -454,6 +424,58 @@
             font-weight: 600;
         }
 
+        /* ================= NEW CUTE FEATURE 1: VIRTUAL MASCOT PET ("MOCHI") ================= */
+        .mascot-widget {
+            position: fixed;
+            bottom: 22px;
+            left: 20px;
+            z-index: 905;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            max-width: 270px;
+        }
+
+        .mascot-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            border: 2px solid var(--accent-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 12px 28px rgba(219, 107, 138, 0.22);
+            animation: bounceMochi 2.6s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes bounceMochi {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .mascot-bubble {
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-pink);
+            border-radius: 18px 18px 18px 4px;
+            padding: 9px 13px;
+            font-size: 0.76rem;
+            line-height: 1.35;
+            color: var(--text-dark);
+            box-shadow: 0 10px 25px rgba(219, 107, 138, 0.14);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mascot-bubble:hover { transform: scale(1.03); }
+        .mascot-bubble strong { display: block; color: var(--accent-rose); font-size: 0.68rem; margin-bottom: 2px; }
+
         /* Floating Music Player Bar with Equalizer */
         .music-bar {
             position: fixed;
@@ -489,30 +511,14 @@
         .disc.playing { animation-play-state: running; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .eq-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 2.5px;
-            height: 14px;
-        }
-
-        .eq-bars span {
-            width: 3px;
-            height: 4px;
-            background: var(--accent-rose);
-            border-radius: 2px;
-            transition: height 0.2s;
-        }
-
+        .eq-bars { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+        .eq-bars span { width: 3px; height: 4px; background: var(--accent-rose); border-radius: 2px; transition: height 0.2s; }
         .eq-bars.playing span:nth-child(1) { animation: eqAnim 0.6s ease-in-out infinite alternate; }
         .eq-bars.playing span:nth-child(2) { animation: eqAnim 0.45s ease-in-out infinite alternate 0.15s; }
         .eq-bars.playing span:nth-child(3) { animation: eqAnim 0.7s ease-in-out infinite alternate 0.3s; }
         .eq-bars.playing span:nth-child(4) { animation: eqAnim 0.5s ease-in-out infinite alternate 0.1s; }
 
-        @keyframes eqAnim {
-            0% { height: 4px; }
-            100% { height: 14px; }
-        }
+        @keyframes eqAnim { 0% { height: 4px; } 100% { height: 14px; } }
 
         .song-info { font-size: 0.8rem; line-height: 1.25; }
         .song-info strong { display: block; color: var(--text-dark); }
@@ -536,24 +542,9 @@
         .music-btn:hover { transform: scale(1.08); }
 
         /* Section Titles */
-        .section-header {
-            text-align: center;
-            margin: 60px 0 32px;
-        }
-
-        .section-header h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            font-weight: 500;
-        }
+        .section-header { text-align: center; margin: 60px 0 32px; }
+        .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+        .section-header p { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; }
 
         /* Sweet Memories Polaroid Gallery */
         .gallery-grid {
@@ -592,12 +583,7 @@
         }
 
         .polaroid-img-wrap img,
-        .polaroid-img-wrap video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .polaroid-img-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .video-badge {
             position: absolute;
@@ -662,10 +648,7 @@
             animation: pulseSeal 2.2s infinite;
         }
 
-        @keyframes pulseSeal {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
+        @keyframes pulseSeal { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
         .letter-card {
             display: none;
@@ -711,25 +694,75 @@
             color: var(--text-dark);
         }
 
-        .letter-sign {
-            margin-top: 36px;
-            text-align: right;
-            font-family: 'Cormorant Garamond', serif;
-        }
-
-        .letter-sign span {
-            display: block;
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin-bottom: 4px;
-        }
-
+        .letter-sign { margin-top: 36px; text-align: right; font-family: 'Cormorant Garamond', serif; }
+        .letter-sign span { display: block; font-size: 0.92rem; color: var(--text-muted); font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 4px; }
         .letter-sign strong { font-size: 1.45rem; color: var(--accent-rose); }
+
+        /* ================= NEW CUTE FEATURE 2: MOOD METER & HUG BUTTON ================= */
+        .cute-playground {
+            margin-top: 48px;
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            border-radius: 28px;
+            padding: 34px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .cute-playground h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .mood-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 16px;
+        }
+
+        .mood-btn {
+            padding: 10px 16px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border-pink);
+            background: var(--glass-white);
+            color: var(--text-dark);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mood-btn:hover, .mood-btn.selected {
+            background: var(--accent-rose);
+            color: #fff;
+            border-color: var(--accent-rose);
+            transform: translateY(-2px);
+        }
+
+        .mood-reply-card {
+            max-width: 520px;
+            margin: 0 auto 20px;
+            padding: 15px 20px;
+            border-radius: 18px;
+            background: var(--accent-soft);
+            border: 1px solid var(--border-pink);
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         /* Love Jar Box */
         .love-jar-box {
-            margin-top: 48px;
+            margin-top: 32px;
             background: var(--glass-strong);
             backdrop-filter: blur(14px);
             border: 1px solid var(--border-soft);
@@ -739,12 +772,7 @@
             box-shadow: var(--shadow-soft);
         }
 
-        .love-jar-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.85rem;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
+        .love-jar-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: var(--text-dark); margin-bottom: 6px; }
 
         .love-note-display {
             margin: 22px auto;
@@ -765,7 +793,37 @@
             transition: opacity 0.25s ease;
         }
 
-        /* ================= MINI TRIVIA CARD ================= */
+        /* ================= NEW CUTE FEATURE 3: MINI GACHA / SPIN WHEEL KUPON MANJA ================= */
+        .gacha-box {
+            margin-top: 32px;
+            background: var(--glass-strong);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-soft);
+            border-radius: 28px;
+            padding: 34px 26px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .gacha-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: var(--text-dark); margin-bottom: 6px; }
+
+        .gacha-slot {
+            margin: 18px auto;
+            max-width: 460px;
+            padding: 20px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.85), rgba(252, 231, 243, 0.85));
+            border: 1.5px dashed var(--accent-rose);
+            color: #381e2a;
+            font-weight: 700;
+            font-size: 1.05rem;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mini Trivia Card */
         .trivia-box {
             margin-top: 32px;
             background: var(--glass-strong);
@@ -777,19 +835,8 @@
             box-shadow: var(--shadow-soft);
         }
 
-        .trivia-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.85rem;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-
-        .trivia-q {
-            font-size: 1.02rem;
-            font-weight: 600;
-            margin: 18px 0 16px;
-            color: var(--text-dark);
-        }
+        .trivia-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: var(--text-dark); margin-bottom: 6px; }
+        .trivia-q { font-size: 1.02rem; font-weight: 600; margin: 18px 0 16px; color: var(--text-dark); }
 
         .trivia-options {
             display: flex;
@@ -812,20 +859,10 @@
             transition: all 0.2s;
         }
 
-        .trivia-opt:hover {
-            background: var(--accent-soft);
-            border-color: var(--accent-rose);
-        }
+        .trivia-opt:hover { background: var(--accent-soft); border-color: var(--accent-rose); }
+        .trivia-feedback { margin-top: 14px; font-size: 0.9rem; font-weight: 600; color: var(--accent-rose); min-height: 22px; }
 
-        .trivia-feedback {
-            margin-top: 14px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--accent-rose);
-            min-height: 22px;
-        }
-
-        /* ================= BIRTHDAY WISH CAPSULE (WHATSAPP 089637019046) ================= */
+        /* Birthday Wish Capsule (WhatsApp 089637019046) */
         .capsule-box {
             margin-top: 32px;
             background: var(--glass-strong);
@@ -837,12 +874,7 @@
             box-shadow: var(--shadow-soft);
         }
 
-        .capsule-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.85rem;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
+        .capsule-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: var(--text-dark); margin-bottom: 6px; }
 
         .capsule-input {
             width: 100%;
@@ -861,13 +893,7 @@
         }
 
         .capsule-input::placeholder { color: var(--text-muted); }
-
-        .capsule-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
+        .capsule-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
         .btn-wa {
             margin-top: 12px;
@@ -886,10 +912,7 @@
             gap: 8px;
         }
 
-        .btn-wa:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(18, 140, 126, 0.35);
-        }
+        .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(18, 140, 126, 0.35); }
 
         /* Action Grid */
         .action-grid {
@@ -914,26 +937,11 @@
             align-items: center;
         }
 
-        .glass-box h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.7rem;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-        }
-
-        .glass-box p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
+        .glass-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--text-dark); margin-bottom: 8px; }
+        .glass-box p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
 
         /* Virtual Candle Graphic */
-        .candle-stage {
-            margin: 18px 0 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .candle-stage { margin: 18px 0 6px; display: flex; flex-direction: column; align-items: center; }
 
         .flame {
             width: 16px;
@@ -946,11 +954,7 @@
         }
 
         .flame.blown { opacity: 0; transform: scale(0.2) translateY(-10px); animation: none; }
-
-        @keyframes flicker {
-            0% { transform: scale(1) rotate(-2deg); }
-            100% { transform: scale(1.08) rotate(2deg); }
-        }
+        @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); } 100% { transform: scale(1.08) rotate(2deg); } }
 
         .wick { width: 2.5px; height: 7px; background: #4b3621; }
 
@@ -994,13 +998,7 @@
 
         .btn-outline:hover { background: var(--accent-soft); transform: translateY(-2px); }
 
-        #wish-response {
-            margin-top: 14px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--accent-rose);
-            display: none;
-        }
+        #wish-response { margin-top: 14px; font-size: 0.88rem; font-weight: 600; color: var(--accent-rose); display: none; }
 
         /* Creator Profile Card (Tegar Perdana) */
         .creator-card {
@@ -1031,30 +1029,9 @@
             flex-shrink: 0;
         }
 
-        .creator-avatar-wrap img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #fff;
-            display: block;
-        }
-
-        .creator-text span {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--accent-rose);
-            font-weight: 600;
-        }
-
-        .creator-text h4 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.55rem;
-            color: var(--text-dark);
-            margin: 2px 0;
-        }
-
+        .creator-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; display: block; }
+        .creator-text span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent-rose); font-weight: 600; }
+        .creator-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--text-dark); margin: 2px 0; }
         .creator-text p { font-size: 0.84rem; color: var(--text-muted); }
 
         /* Lightbox Modal */
@@ -1084,19 +1061,8 @@
         }
 
         .lightbox-card img,
-        .lightbox-card video {
-            width: 100%;
-            max-height: 62vh;
-            object-fit: cover;
-            border-radius: 12px;
-        }
-
-        .lightbox-caption {
-            font-family: 'Caveat', cursive;
-            font-size: 1.65rem;
-            color: #381e2a;
-            margin-top: 14px;
-        }
+        .lightbox-card video { width: 100%; max-height: 62vh; object-fit: cover; border-radius: 12px; }
+        .lightbox-caption { font-family: 'Caveat', cursive; font-size: 1.65rem; color: #381e2a; margin-top: 14px; }
 
         /* ================= 3. SPECIAL GIFT PAGE + SCRATCH VOUCHER ================= */
         #gift-page {
@@ -1141,26 +1107,11 @@
             animation: floatGift 3.4s ease-in-out infinite;
         }
 
-        @keyframes floatGift {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
+        @keyframes floatGift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
 
-        .gift-container h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.3rem, 5vw, 3.2rem);
-            color: var(--text-dark);
-            margin-bottom: 12px;
-        }
-
+        .gift-container h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 5vw, 3.2rem); color: var(--text-dark); margin-bottom: 12px; }
         .gift-container h1 span { color: var(--accent-rose); font-style: italic; }
-
-        .gift-container p {
-            color: var(--text-muted);
-            font-size: 0.96rem;
-            line-height: 1.75;
-            margin-bottom: 24px;
-        }
+        .gift-container p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.75; margin-bottom: 24px; }
 
         .gift-status-pill {
             display: inline-block;
@@ -1192,28 +1143,14 @@
             user-select: none;
         }
 
-        .scratch-secret {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.28rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            line-height: 1.3;
-        }
+        .scratch-secret { font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+        #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 
-        #scratch-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            cursor: grab;
-            touch-action: none;
-        }
+        #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 950; }
 
-        #confetti-canvas {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 950;
+        @media (max-width: 640px) {
+            .mascot-widget { bottom: 78px; left: 14px; max-width: 240px; }
+            .music-bar { right: 14px; bottom: 16px; }
         }
     </style>
 </head>
@@ -1289,6 +1226,15 @@
 
     <!-- ================= 2. HALAMAN UTAMA UCAPAN ================= -->
     <main id="main-content">
+        <!-- Virtual Cute Mascot Pet ("Mochi") -->
+        <div class="mascot-widget" onclick="pokeMochi()">
+            <div class="mascot-avatar" id="mochi-face">🐰</div>
+            <div class="mascot-bubble">
+                <strong>Mochi Titipan Mamas 🤍</strong>
+                <span id="mochi-text">Haloo Bebe! Ketuk aku kalau mau dipeluk virtual~</span>
+            </div>
+        </div>
+
         <!-- Floating Music Controller with Equalizer -->
         <div class="music-bar">
             <div class="disc" id="music-disc">♪</div>
@@ -1379,7 +1325,7 @@
                 </div>
             </section>
 
-            <!-- Long Meaningful Birthday Letter -->
+            <!-- Long Meaningful Birthday Letter (Teks Asli Tidak Diubah) -->
             <section class="reveal">
                 <div class="section-header">
                     <h2>Sebuah Surat Untukmu</h2>
@@ -1426,6 +1372,36 @@
                         <strong>Dari seseorang yang selalu menyayangimu 🤍</strong>
                     </div>
                 </article>
+            </section>
+
+            <!-- Cute Mood Check & Virtual Hug -->
+            <section class="cute-playground reveal">
+                <h3>Cek Mood Bebe Hari Ini 🧸</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Pilih perasaanmu sekarang, biar mamas kirim respon spesial</p>
+                <div class="mood-pills">
+                    <button class="mood-btn" onclick="selectMood(this, 'Seneng banget! 🥳', 'Yeay! Pertahanin terus senyum manisnya ya bebee, mamas ikut bahagia liatnya! 🌸')">🥳 Seneng Banget</button>
+                    <button class="mood-btn" onclick="selectMood(this, 'Lagi manja~ 🥺', 'Sini-sini anak kesayangan mamas, hari ini bebas mau minta ditemenin apa aja! 🤍')">🥺 Lagi Manja</button>
+                    <button class="mood-btn" onclick="selectMood(this, 'Agak capek 😴', 'Istirahat dulu ya sayangku, jangan dipaksa. Mamas bangga sama usaha bebe hari ini 🫂')">😴 Agak Capek</button>
+                    <button class="mood-btn" onclick="selectMood(this, 'Kangen mamasss 💌', 'Mamas juga kangen banget sama bebeee! Yuk ketemu & rayain ulang tahunmu 🤍')">💌 Kangen Mamas</button>
+                </div>
+                <div class="mood-reply-card" id="mood-reply">
+                    Pilih salah satu tombol mood lucu di atas ya bee~ ✨
+                </div>
+                <button class="btn-primary" style="margin-top: 0;" onclick="sendVirtualHug()">🫂 Kirim Pelukan Virtual Super Hangat</button>
+                <div class="trivia-feedback" id="hug-counter-text">Pelukan terkirim: 0x 🤍</div>
+            </section>
+
+            <!-- Gacha Kupon Manja Spesial Ultah -->
+            <section class="gacha-box reveal">
+                <h3>Gacha Kupon Manja Ultah 🎰</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Putar gacha buat dapetin kupon traktiran & manja yang bisa langsung diklaim ke mamasss!</p>
+                <div class="gacha-slot" id="gacha-result">
+                    🎁 Klik tombol di bawah untuk undi kupon spesialmu!
+                </div>
+                <div class="capsule-actions">
+                    <button class="btn-primary" style="margin-top: 0;" onclick="spinGacha()">🎲 Putar Gacha Kupon</button>
+                    <button class="btn-wa" style="margin-top: 0;" id="claim-gacha-btn" onclick="claimGachaToWA()">💬 Klaim ke WA Mamas</button>
+                </div>
             </section>
 
             <!-- Interactive Little Notes Jar -->
@@ -1539,7 +1515,7 @@
         /* ================= WHATSAPP TARGET NUMBER ================= */
         const WA_NUMBER = "6289637019046"; // Nomor 089637019046
 
-        /* ================= THEME TOGGLE (SILK BLUSH <-> NIGHT ROMANTIC) ================= */
+        /* ================= THEME TOGGLE ================= */
         function toggleTheme() {
             const isNight = document.body.classList.toggle('night-mode');
             document.getElementById('theme-btn').textContent = isNight ? '☀️ Silk Blush' : '🌙 Night Mode';
@@ -1557,6 +1533,73 @@
             document.body.appendChild(heart);
             setTimeout(() => heart.remove(), 1300);
         });
+
+        /* ================= VIRTUAL MASCOT PET ("MOCHI") ================= */
+        const mochiLines = [
+            { face: "🐰", text: "Selamat ulang tahun yaa Desi Normala Sari! 🎂" },
+            { face: "🧸", text: "Kata mamas, senyum bebe hari ini manis bangeeet!" },
+            { face: "🐱", text: "Jangan lupa makan enak & bahagia terus hari ini yaa~" },
+            { face: "🐥", text: "Mochi dikirim mamas buat jagain mood bebe biar happy terus!" },
+            { face: "🐼", text: "Peluk jauh dari mamasss buat kesayangan! 🤍" }
+        ];
+        let mochiIdx = 0;
+
+        function pokeMochi() {
+            mochiIdx = (mochiIdx + 1) % mochiLines.length;
+            document.getElementById('mochi-face').textContent = mochiLines[mochiIdx].face;
+            document.getElementById('mochi-text').textContent = mochiLines[mochiIdx].text;
+            launchConfetti();
+        }
+
+        /* ================= MOOD METER & HUG COUNTER ================= */
+        let hugCount = 0;
+        function selectMood(btn, label, reply) {
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            document.getElementById('mood-reply').textContent = reply;
+            launchConfetti();
+        }
+
+        function sendVirtualHug() {
+            hugCount++;
+            document.getElementById('hug-counter-text').textContent = `Pelukan terkirim: ${hugCount}x 🤍 (Diterima penuh oleh bebe!)`;
+            launchConfetti();
+        }
+
+        /* ================= GACHA KUPON MANJA ================= */
+        const gachaPrizes = [
+            "🎟️ Kupon Bebas Pilih Tempat Makan Favorit (Ditanggung Mamasss 100%)",
+            "🍦 Kupon Jajan Es Krim / Boba Sepuasnya Tanpa Protes",
+            "📸 Kupon Photobooth Berdua + Pose Lucu Bebas Request",
+            "🎬 Kupon Movie Date & Ngemil Enak Bareng Mamasss",
+            "👑 Kupon Ratu Sehari: Semua Permintaan Manja Dikabulkan!"
+        ];
+        let currentPrize = "";
+
+        function spinGacha() {
+            const slot = document.getElementById('gacha-result');
+            let count = 0;
+            const interval = setInterval(() => {
+                slot.textContent = gachaPrizes[Math.floor(Math.random() * gachaPrizes.length)];
+                count++;
+                if (count > 12) {
+                    clearInterval(interval);
+                    currentPrize = gachaPrizes[Math.floor(Math.random() * gachaPrizes.length)];
+                    slot.textContent = currentPrize;
+                    launchConfetti();
+                }
+            }, 85);
+        }
+
+        function claimGachaToWA() {
+            const prizeText = currentPrize || "Kupon Spesial Ulang Tahun dari Web";
+            const msg = `Hai mamasss 🤍 Aku habis muter Gacha di web ultah dan dapet:
+
+*${prizeText}*
+
+Mau aku klaim yaa^^`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
 
         /* ================= REALTIME CLOCK & JOURNEY COUNTER ================= */
         function updateClock() {
@@ -1786,7 +1829,9 @@
         function sendWishToWhatsApp() {
             const rawText = document.getElementById('wish-capsule-text').value.trim();
             const message = rawText
-                ? `Hai mamasss 🤍 Ini harapan & balasan dari Desi Normala Sari di hari ulang tahunku:\n\n"${rawText}"`
+                ? `Hai mamasss 🤍 Ini harapan & balasan dari Desi Normala Sari di hari ulang tahunku:
+
+"${rawText}"`
                 : `Hai mamasss 🤍 Terima kasih banyak buat web ucapan ulang tahunnya!`;
             const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
             document.getElementById('capsule-status').textContent = 'Membuka WhatsApp ke nomor mamasss (089637019046)... 💌';
